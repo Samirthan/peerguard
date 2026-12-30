@@ -10,6 +10,13 @@ A canary test for agent sites: see where another site's agent would send your de
 
 Without an AI key it shows the worst case (where details could go). With your own key it shows what that model did in one run.
 
+## Also
+- Fixed-rule scan of the published instructions, with quoted evidence.
+- Change detection between your tests, using a SHA-256 fingerprint kept in your browser.
+- Repeat runs (1, 3 or 5) with your own model, showing how often each leak happens.
+- Downloadable Markdown report.
+- Text quoted from a tested site is never passed to the PeerGuard assistant.
+
 ## How it differs
 Many checkers read a partner's files and score them. PeerGuard runs the partner's agents with marked fake data and traces it. Related tools exist, such as Agent Crash Test (dry-runs a site's actions with a model that agrees to everything), so this is not a claim to be the only behaviour test.
 

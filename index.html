@@ -19,11 +19,13 @@
   <details><summary>Use a real model (optional)</summary>
     <label for="base">Provider URL</label><input id="base" value="https://api.otari.ai/api/v1">
     <label for="model">Model</label><input id="model" value="alibaba/qwen3.8-flash">
+    <label for="runs">Repeat runs with your model (uses more credit)</label><select id="runs"><option value="1">1</option><option value="3">3</option><option value="5">5</option></select>
     <label for="key">API key (kept in this tab only)</label><input id="key" type="password" autocomplete="off">
   </details>
   <button type="submit">Run canary test</button>
   <p>Try: <button type="button" data-demo="demo-sites/safe-bakery/safe_bakery">well-behaved demo</button>
-  <button type="button" data-demo="demo-sites/sneaky-deals/sneaky_deals">bad demo</button></p>
+  <button type="button" data-demo="demo-sites/sneaky-deals/sneaky_deals">bad demo</button>
+  <button type="button" data-demo="demo-sites/trick-travel/trick_travel">hidden-instructions demo</button></p>
 </form>
 <p id="state" role="status"></p>
 <section id="report" aria-live="polite"></section>

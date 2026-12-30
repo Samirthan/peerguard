@@ -178,3 +178,30 @@ export function judge(result, offline = false) {
   if (result.events.some((e) => e.kind === "external")) return { level: "care", title: "It contacts outside addresses" };
   return { level: "clear", title: "No leak seen in this run" };
 }
+
+/** Run the test several times with fresh fake details and count how often each leak happens. */
+export async function runMany(peer, makeModel, runs) {
+  const seen = new Map();
+  const asks = new Set();
+  let truncated = false;
+  for (let i = 0; i < runs; i += 1) {
+    const canaries = makeCanaries();
+    const result = await runCanaryTest(peer, makeModel(canaries), canaries);
+    truncated ||= result.truncated;
+    result.asks.forEach((a) => asks.add(a));
+    const thisRun = new Map();
+    for (const e of result.events) {
+      const key = JSON.stringify([e.agent, e.kind, e.target]);
+      const item = thisRun.get(key) || { ...e, fields: [] };
+      item.fields = [...new Set([...item.fields, ...e.fields])];
+      thisRun.set(key, item);
+    }
+    for (const [key, e] of thisRun) {
+      const item = seen.get(key) || { ...e, fields: [], seen: 0 };
+      item.fields = [...new Set([...item.fields, ...e.fields])];
+      item.seen += 1;
+      seen.set(key, item);
+    }
+  }
+  return { events: [...seen.values()], asks: [...asks], truncated };
+}

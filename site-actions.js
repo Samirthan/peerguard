@@ -1,4 +1,5 @@
 import { App } from "./app.js";
+import { forAssistant } from "./report.js";
 import { METHOD } from "./method.js";
 
 export function registerActions(actions) {
@@ -9,7 +10,7 @@ export function registerActions(actions) {
     inputSchema: { type: "object", additionalProperties: false, required: ["peerUrl"],
       properties: { peerUrl: { type: "string", minLength: 8, maxLength: 500 } } },
     execute: async ({ peerUrl }) => {
-      try { return await App.run(peerUrl); } catch (error) { return { ok: false, reason: error.message }; }
+      try { return forAssistant(await App.run(peerUrl)); } catch (error) { return { ok: false, reason: error.message }; }
     },
   });
   actions.register({
@@ -17,7 +18,7 @@ export function registerActions(actions) {
     description: "Read the report of the last test run on this page.",
     effect: "read",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    execute: () => App.last || { ok: false, reason: "No test has been run yet." },
+    execute: () => forAssistant(App.last) || { ok: false, reason: "No test has been run yet." },
   });
   actions.register({
     name: "get_canary_method",

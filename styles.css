@@ -7,3 +7,6 @@ button{padding:8px 14px;border:0;border-radius:6px;background:#0f4c5c;color:#fff
 .verdict{padding:12px;border-radius:8px}.stop{background:#fde2e1;color:#8a1111}.care{background:#fff1cc;color:#6b4a00}.clear{background:#dcf2e3;color:#14532d}
 table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{border:1px solid #cdd;padding:6px;text-align:left;overflow-wrap:anywhere}
 .leak{background:#fde2e1}
+select{display:block;padding:8px;margin:4px 0 10px}
+.finding{border-left:4px solid #b45309;background:#fff;padding:8px 12px;margin:8px 0}
+blockquote{margin:6px 0;font-family:monospace;overflow-wrap:anywhere}
