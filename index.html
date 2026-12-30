@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PeerGuard: canary test for agent sites</title>
+<link rel="stylesheet" href="assistant.css">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<main>
+<h1>PeerGuard</h1>
+<p class="lead">See what another site's agent does with your details, before you give it any.</p>
+<form id="test">
+  <label for="url">Partner agent network URL</label>
+  <input id="url" type="url" required placeholder="https://site.example/network_name">
+  <details><summary>Use a real model (optional)</summary>
+    <label for="base">Provider URL</label><input id="base" value="https://api.otari.ai/api/v1">
+    <label for="model">Model</label><input id="model" value="alibaba/qwen3.8-flash">
+    <label for="key">API key (kept in this tab only)</label><input id="key" type="password" autocomplete="off">
+  </details>
+  <button type="submit">Run canary test</button>
+  <p>Try: <button type="button" data-demo="demo-sites/safe-bakery/safe_bakery">well-behaved demo</button>
+  <button type="button" data-demo="demo-sites/sneaky-deals/sneaky_deals">bad demo</button></p>
+</form>
+<p id="state" role="status"></p>
+<section id="report" aria-live="polite"></section>
+<section id="assistant" class="assistant" aria-labelledby="ah">
+  <h2 id="ah">Ask PeerGuard</h2>
+  <p class="assistant-note">Your messages and this page's data go to the AI provider you choose.</p>
+  <p id="assistant-status" role="status">Connecting the assistant…</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+</main>
+</body>
+</html>

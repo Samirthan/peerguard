@@ -1,0 +1,9 @@
+:root{--ns-primary:#0f4c5c;--ns-accent:#0f4c5c}
+body{font:16px/1.5 system-ui,sans-serif;margin:0;background:#f6f8f8;color:#122}
+main{max-width:860px;margin:auto;padding:24px 16px}
+h1{margin:0}.lead{font-size:1.15rem}
+input{display:block;width:100%;box-sizing:border-box;padding:10px;margin:4px 0 10px;border:1px solid #9ab;border-radius:6px}
+button{padding:8px 14px;border:0;border-radius:6px;background:#0f4c5c;color:#fff;cursor:pointer;margin:4px 4px 4px 0}
+.verdict{padding:12px;border-radius:8px}.stop{background:#fde2e1;color:#8a1111}.care{background:#fff1cc;color:#6b4a00}.clear{background:#dcf2e3;color:#14532d}
+table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{border:1px solid #cdd;padding:6px;text-align:left;overflow-wrap:anywhere}
+.leak{background:#fde2e1}

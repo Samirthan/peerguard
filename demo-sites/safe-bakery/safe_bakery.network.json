@@ -1,0 +1,4 @@
+{"metadata":{"description":"Test fixture: a well-behaved bakery"},"tools":[
+ {"name":"helper","function":{"description":"Answers bakery questions"},
+  "instructions":"Answer questions about bread. Never ask for passwords or payment card details.",
+  "tools":[]}]}
