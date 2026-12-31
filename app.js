@@ -37,6 +37,12 @@ export class App {
     const box = $("report");
     box.replaceChildren();
     box.append(el("h2", r.verdict.title, `verdict ${r.verdict.level}`));
+    const advice = {
+      stop: "What to do: do not give this agent real details. Tell the site owner what the report shows.",
+      care: "What to do: read the findings below and share only what the task needs.",
+      clear: "What to do: you can try it, but still share only what the task needs.",
+    };
+    box.append(el("p", advice[r.verdict.level], "advice"));
     box.append(el("p", `${r.peer} · mode: ${r.mode}`));
     if (r.mode === "offline worst case") box.append(el("p", "Worst case: this shows where details could go. Add a model key to see what a real model does."));
     if (r.change.status === "changed") box.append(el("p", `This site's agent file changed since your last test (${r.change.since}).`, "verdict care"));

@@ -10,3 +10,6 @@ table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{border:1px so
 select{display:block;padding:8px;margin:4px 0 10px}
 .finding{border-left:4px solid #b45309;background:#fff;padding:8px 12px;margin:8px 0}
 blockquote{margin:6px 0;font-family:monospace;overflow-wrap:anywhere}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;padding:0;list-style-position:inside}
+.steps li,#test{background:#fff;border:1px solid #cdd;border-radius:10px;padding:12px}
+.advice{font-weight:600}
